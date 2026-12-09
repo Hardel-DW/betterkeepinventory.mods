@@ -1,8 +1,9 @@
 package fr.hardel.betterdeath;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.serialization.Codec;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -57,12 +58,12 @@ public final class BetterDeathRules {
     }
 
     private static GameRule<Integer> integer(int min, int max, int defaultValue) {
-        return new GameRule<>(CATEGORY, GameRuleType.INT, IntegerArgumentType.integer(min, max), GameRuleTypeVisitor::visitInteger, Codec.intRange(min, max),
+        return new GameRule<>(CATEGORY, GameRuleType.INT, new IntegerArgument(MinMaxBounds.Bounds.between(min, max)), GameRuleTypeVisitor::visitInteger, Codec.intRange(min, max),
             value -> value, defaultValue, FeatureFlagSet.of());
     }
 
     private static GameRule<Boolean> bool(boolean defaultValue) {
-        return new GameRule<>(CATEGORY, GameRuleType.BOOL, BoolArgumentType.bool(), GameRuleTypeVisitor::visitBoolean, Codec.BOOL, value -> value ? 1 : 0,
+        return new GameRule<>(CATEGORY, GameRuleType.BOOL, BooleanArgument.INSTANCE, GameRuleTypeVisitor::visitBoolean, Codec.BOOL, value -> value ? 1 : 0,
             defaultValue, FeatureFlagSet.of());
     }
 }
